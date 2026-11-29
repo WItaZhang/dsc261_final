@@ -1,0 +1,35 @@
+{
+  "args": {
+    "model": "deepseek-flash",
+    "thinking": "disabled",
+    "thinking_budget": 8192,
+    "temperature": 0.0,
+    "prompts": [
+      "direct",
+      "reasoning_first",
+      "concise"
+    ],
+    "repeats": 1,
+    "limit": 0,
+    "concurrency": 16,
+    "retries": 6,
+    "timeout": 300,
+    "seed": 42,
+    "base_url": "https://api.deepseek.com",
+    "data_dir": "/Users/shuwang/Documents/UCSD/2026FA/DSC 261/judgebench/data",
+    "out_dir": "/Users/shuwang/Documents/UCSD/2026FA/DSC 261/judgebench/results",
+    "tag": "",
+    "mock": false
+  },
+  "system_prompts": {
+    "direct": "You are an impartial judge. You will be shown a question and two candidate responses, Response 1 and Response 2. Decide which response is better, judged by the factual and logical correctness of its final answer. Style, length and confidence do not matter. Ties are not allowed.\n\nDo not explain your choice. Output only your verdict, in exactly this format: [[1]] if Response 1 is better, or [[2]] if Response 2 is better.",
+    "reasoning_first": "You are an impartial judge. You will be shown a question and two candidate responses, Response 1 and Response 2. Decide which response is better, judged by the factual and logical correctness of its final answer. Style, length and confidence do not matter. Ties are not allowed.\n\nBefore deciding, solve the question yourself step by step. Then check each response against your own solution and point out any mistakes. Keep the whole analysis under about 300 words, and always finish with your verdict on the last line, in exactly this format: [[1]] if Response 1 is better, or [[2]] if Response 2 is better.",
+    "concise": "Which response is correct, Response 1 or Response 2? Reply with only [[1]] (Response 1) or [[2]] (Response 2)."
+  },
+  "user_template": "[Question]\n{question}\n\n[Start of Response 1]\n{first}\n[End of Response 1]\n\n[Start of Response 2]\n{second}\n[End of Response 2]",
+  "max_tokens": {
+    "direct": 16,
+    "reasoning_first": 8192,
+    "concise": 16
+  }
+}
