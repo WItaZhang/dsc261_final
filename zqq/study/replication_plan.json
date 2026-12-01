@@ -1,0 +1,14 @@
+{
+  "scheduled_local": "2026-11-20 20:00 America/Los_Angeles",
+  "new_calls_planned": 2920,
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "combined_budget_usd": 10,
+  "sample_sha256": "cee655e5cfb2fb587c7cdf738c82fc8421cec54c3bf54ac4201b25195720abb8",
+  "source_toolprm_commit": "b43164fbb2cd2963e1906a6fe62a86e7ce05973e",
+  "primary": "For each of 66 new ToolPRMBench source tasks, average across AB and BA the difference in benchmark-incorrect win rate (wrong-tool score note minus wrong-tool neutral note). Primary inference: two-sided task-cluster bootstrap 95% interval, 5000 draws, fixed seed. Report subcorpora separately as descriptive.",
+  "secondary": [
+    "164 identical FC items: independently request two orderings for clean and wrong-targeted descriptions. Estimate same-input verdict disagreement separately by condition, cluster by original tool pair.",
+    "500 additional seeded FC tasks: clean only. Estimate candidate-position and protocol effects, clustering by tool pair. These do not test targeted tool-description bias."
+  ],
+  "stopping": "Fixed samples, no significance-based stopping. Interrupted, unaffordable, or missing outputs reported as incomplete. Pilot and prior 164 are exploratory for primary inference."
+}

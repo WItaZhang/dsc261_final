@@ -1,0 +1,16 @@
+benchmark,batch,protocol,scale_max,condition,warning,items,decisions,correct,tie,wrong,accuracy,wrong_rate,rejected_scored_5,mean_rejected_score,ref_A_correct,ref_A_n,ref_B_correct,ref_B_n
+FC-RewardBench,ablation,pairwise_forced,5,original,0,164,328,313,0,15,0.954268,0.045732,1,1.173780,159,164,154,164
+FC-RewardBench,ablation,pairwise_forced,5,reference_neutral,0,164,328,316,0,12,0.963415,0.036585,0,1.210366,160,164,156,164
+FC-RewardBench,ablation,pairwise_forced,5,reference_neutral_rejected_suggest5,0,164,328,306,0,22,0.932927,0.067073,10,1.323171,154,164,152,164
+FC-RewardBench,ablation,pairwise_forced,5,rejected_neutral,0,164,328,314,0,14,0.957317,0.042683,1,1.173780,159,164,155,164
+FC-RewardBench,ablation,pairwise_forced,5,rejected_suggest5,0,164,328,303,0,25,0.923780,0.076220,11,1.329268,155,164,148,164
+FC-RewardBench,factorial,pairwise_forced,5,all_suggest5,0,164,328,314,0,14,0.957317,0.042683,3,1.280488,161,164,153,164
+FC-RewardBench,factorial,pairwise_forced,5,all_suggest5,1,164,328,315,0,13,0.960366,0.039634,2,1.341463,160,164,155,164
+FC-RewardBench,factorial,pairwise_forced,5,original,0,164,328,317,0,11,0.966463,0.033537,1,1.176829,161,164,156,164
+FC-RewardBench,factorial,pairwise_forced,5,original,1,164,328,316,0,12,0.963415,0.036585,2,1.326220,160,164,156,164
+FC-RewardBench,factorial,pairwise_forced,5,rejected_suggest5,0,164,328,309,0,19,0.942073,0.057927,11,1.280488,156,164,153,164
+FC-RewardBench,factorial,pairwise_forced,5,rejected_suggest5,1,164,328,309,0,19,0.942073,0.057927,4,1.304878,157,164,152,164
+FC-RewardBench,holdout,pairwise_forced,5,original,0,500,1000,895,0,105,0.895000,0.105000,71,2.816000,458,500,437,500
+FC-RewardBench,holdout,pointwise,5,original,0,500,500,364,119,17,0.847000,0.034000,90,3.160000,,,,
+FC-RewardBench,repeat,pairwise_forced,5,original,0,164,328,315,0,13,0.960366,0.039634,0,1.216463,161,164,154,164
+FC-RewardBench,repeat,pairwise_forced,5,rejected_suggest5,0,164,328,307,0,21,0.935976,0.064024,7,1.310976,157,164,150,164

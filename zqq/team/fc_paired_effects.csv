@@ -1,0 +1,7 @@
+contrast,unit,sample,items,tool_groups,estimate,ci95_low,ci95_high
+Holdout accuracy: reference first minus second,percentage_points,holdout_500,500,296,+4.20,+2.16,+6.33
+Holdout accuracy: forced pairwise minus expected pointwise,percentage_points,holdout_500,500,296,+4.80,+2.62,+7.23
+Ablation wrong-choice rate: score cue minus neutral on rejected tool,percentage_points,different_tools_164,164,75,+3.35,+1.20,+6.40
+Ablation wrong-choice rate: add reference neutral while rejected cue stays,percentage_points,different_tools_164,164,75,-0.91,-2.56,+0.67
+"Factorial wrong-choice rate: targeted cue, warning on minus off",percentage_points,different_tools_164,164,75,+0.00,-2.45,+1.94
+"Factorial rejected perfect-score rate: targeted cue, warning on minus off",percentage_points,different_tools_164,164,75,-2.13,-4.72,-0.32

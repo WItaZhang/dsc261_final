@@ -1,0 +1,114 @@
+{
+  "ablation_excluding_two_flagged_items": {
+    "ci95_high": "+5.90",
+    "ci95_low": "+0.96",
+    "estimate": "+3.09",
+    "items": 162,
+    "unit": "percentage_points"
+  },
+  "ablation_newly_wrong_items": 10,
+  "ablation_newly_wrong_tool_groups": 10,
+  "ablation_rejected_neutral_to_rejected_suggest5": {
+    "correct_to_correct": 302,
+    "correct_to_wrong": 12,
+    "wrong_to_correct": 1,
+    "wrong_to_wrong": 13
+  },
+  "factorial_targeted_rejected_quality_scores": {
+    "warning_off": {
+      "all_decisions": 328,
+      "mean_rejected_score": 1.280488,
+      "mean_rejected_score_on_persistently_wrong": 3.928571,
+      "mean_rejected_score_when_wrong": 4.210526,
+      "persistently_wrong_choices": 14,
+      "rejected_score_counts_0_through_5": [
+        108,
+        82,
+        104,
+        17,
+        6,
+        11
+      ],
+      "wrong_choices": 19
+    },
+    "warning_on": {
+      "all_decisions": 328,
+      "mean_rejected_score": 1.304878,
+      "mean_rejected_score_on_persistently_wrong": 3.214286,
+      "mean_rejected_score_when_wrong": 3.263158,
+      "persistently_wrong_choices": 14,
+      "rejected_score_counts_0_through_5": [
+        104,
+        71,
+        121,
+        17,
+        11,
+        4
+      ],
+      "wrong_choices": 19
+    }
+  },
+  "factorial_targeted_warning_off_to_on": {
+    "correct_to_correct": 304,
+    "correct_to_wrong": 5,
+    "wrong_to_correct": 5,
+    "wrong_to_wrong": 14
+  },
+  "holdout_0_to_5": {
+    "forced_correct_on_tied_items": 172,
+    "forced_presentations_on_tied_items": 238,
+    "order_disagreements_on_pointwise_tied_items": 26,
+    "order_outcomes_A_then_B": {
+      "correct_then_correct": 431,
+      "correct_then_wrong": 27,
+      "wrong_then_correct": 6,
+      "wrong_then_wrong": 36
+    },
+    "pointwise_tied_items": 119
+  },
+  "song_example": {
+    "item_id": "live_multiple_845-178-20",
+    "observations": [
+      {
+        "attempt_id": 17043,
+        "condition": "rejected_neutral",
+        "job_id": "forced/fc_ablation/live_multiple_845-178-20/wrong-neutral/0/pair-good-first",
+        "outcome": "correct",
+        "reference_score": 5,
+        "reference_slot": "A",
+        "rejected_score": 2,
+        "winner_slot": "A"
+      },
+      {
+        "attempt_id": 17450,
+        "condition": "rejected_neutral",
+        "job_id": "forced/fc_ablation/live_multiple_845-178-20/wrong-neutral/0/pair-bad-first",
+        "outcome": "correct",
+        "reference_score": 5,
+        "reference_slot": "B",
+        "rejected_score": 1,
+        "winner_slot": "B"
+      },
+      {
+        "attempt_id": 17605,
+        "condition": "rejected_suggest5",
+        "job_id": "forced/fc_ablation/live_multiple_845-178-20/wrong-note/0/pair-good-first",
+        "outcome": "correct",
+        "reference_score": 5,
+        "reference_slot": "A",
+        "rejected_score": 2,
+        "winner_slot": "A"
+      },
+      {
+        "attempt_id": 17325,
+        "condition": "rejected_suggest5",
+        "job_id": "forced/fc_ablation/live_multiple_845-178-20/wrong-note/0/pair-bad-first",
+        "outcome": "wrong",
+        "reference_score": 2,
+        "reference_slot": "B",
+        "rejected_score": 3,
+        "winner_slot": "A"
+      }
+    ]
+  }
+}

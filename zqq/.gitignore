@@ -1,0 +1,5 @@
+study/study.sqlite3
+study/.study-*.sqlite3
+__pycache__/
+*.pyc
+.DS_Store
