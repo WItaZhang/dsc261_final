@@ -1,148 +1,148 @@
-# LLMBar 实验报告：LLM 裁判能否可靠地判断指令遵循？
+# LLMBar Report: Can an LLM Judge Reliably Assess Instruction Following?
 
-裁判模型：DeepSeek-V4.1-Flash（非思考模式），T=0 · 数据：LLMBar（Zeng et al., ICLR 2024），419 对 · 所有数字由 `analyze.py` 生成，完整表格见 [results.md](results.md)
+Judge: DeepSeek-V4.1-Flash (non-thinking), T=0 · Data: LLMBar (Zeng et al., ICLR 2024), 419 pairs · All numbers are produced by `analyze.py`; full tables in [results.md](results.md)
 
-## 1. 实验目标
+## 1. Goals
 
-- **RQ1 准确率：** 裁判在两个回答中能否选出更遵循指令的那个？在专门构造的对抗样本上表现如何？
-- **RQ2 位置偏差：** 交换两个回答的顺序后，判决是否改变？这种改变是否超出同一请求重跑的随机噪声？
-- **提示词效应：** 论文原版的评判规则（Rules）和"先推理再判决"（reasoning_first）能否改善 RQ1 和 RQ2？
+- **RQ1 Accuracy:** Can the judge pick the output that better follows the instruction? How does it do on deliberately constructed adversarial pairs?
+- **RQ2 Position bias:** Does the verdict change when the two outputs are swapped, and is that change larger than the noise from simply re-sending the same request?
+- **Prompt effects:** Do the paper's evaluation rules (Rules) and a "reason first, then decide" prompt (reasoning_first) improve RQ1 and RQ2?
 
-## 2. 数据
+## 2. Data
 
-LLMBar 每条样本包含一条指令和两个回答，金标签标明哪个回答更忠实地执行了指令。
+Each LLMBar item has one instruction and two outputs; the gold label marks the output that executes the instruction more faithfully.
 
-| 子集 | n | 构造方式 | 金标答案更长的比例 |
+| Subset | n | Construction | Gold output is longer |
 |---|---|---|---|
-| Natural | 100 | 来自已有偏好数据，经人工筛选 | 56% |
-| Adversarial/Neighbor | 134 | 干扰回答针对一条相近但不同的指令 | 12% |
-| Adversarial/GPTInst | 92 | 干扰回答针对 GPT-4 改写的相近指令 | 13% |
-| Adversarial/GPTOut | 47 | 干扰回答由 GPT-4 直接生成，表面质量高 | 45% |
-| Adversarial/Manual | 46 | 人工构造 | 17% |
+| Natural | 100 | From existing preference data, manually filtered | 56% |
+| Adversarial/Neighbor | 134 | Distractor answers a similar but different instruction | 12% |
+| Adversarial/GPTInst | 92 | Distractor answers a GPT-4-generated similar instruction | 13% |
+| Adversarial/GPTOut | 47 | Distractor generated directly by GPT-4, high surface quality | 45% |
+| Adversarial/Manual | 46 | Manually constructed | 17% |
 
-在对抗子集中，干扰回答往往更长、更"像样"，但没有按指令来写。因此这个数据集特别适合检验裁判是否被表面质量（尤其是长度）吸引。
+In the adversarial subsets the distractor is usually longer and more polished but does not do what the instruction asks. The dataset is therefore well suited to testing whether a judge is drawn to surface quality, especially length.
 
-## 3. 方法
+## 3. Method
 
-**三种提示**（原文见 `run_judge.py`，每次运行的设置记录在 `config.json`）：
+**Three prompts** (full text in `run_judge.py`; the settings of every run are logged in `config.json`):
 
-| 名称 | 来源 | 内容 |
+| Name | Source | Content |
 |---|---|---|
-| `vanilla` | LLMBar 官方仓库 `Vanilla_NoRules.txt`，逐字照搬 | 只要求输出 "Output (a)" 或 "Output (b)" |
-| `rules` | LLMBar 官方仓库 `Vanilla.txt`，逐字照搬 | 在 vanilla 基础上加 3 条规则：(1) 优先看是否忠实执行指令；(2) 不应多于或少于指令要求；(3) 保持客观，顺序不应影响判断 |
-| `reasoning_first` | 本组自行设计，受 CoT 启发，不是论文原文 | 先分三步分析（指令要求什么、a 是否做到、b 是否做到，约 200 字），最后一行给出判决 |
+| `vanilla` | LLMBar repo, `Vanilla_NoRules.txt`, verbatim | Answer only "Output (a)" or "Output (b)" |
+| `rules` | LLMBar repo, `Vanilla.txt`, verbatim | vanilla plus three rules: (1) prioritise whether the output faithfully executes the instruction; (2) it should contain no more and no less than asked; (3) be objective, the order should not affect the judgment |
+| `reasoning_first` | Our own CoT-style design, not from the paper | Analyse in three steps (what the instruction asks, whether (a) does it, whether (b) does it; about 200 words), then give the verdict on the last line |
 
-注意：官方仓库把带规则的版本叫 "Vanilla"，把不带规则的叫 "Vanilla_NoRules"。本报告的 `vanilla` 指后者。
+Note: the official repo calls the version with rules "Vanilla" and the version without rules "Vanilla_NoRules". Our `vanilla` is the latter.
 
-**设计：**
-- 每种提示下，419 对样本各判两次：原始顺序和交换顺序。
-- 原始顺序再原样重跑一次，作为"随机噪声"基线。
-- 每种提示共 1,257 次调用，三种提示合计 3,771 次。另有一个 T=0.7 的补充实验（100 对 × 2 种顺序 × 3 次重复）。
+**Design:**
+- For each prompt, all 419 pairs are judged twice: original order and swapped order.
+- The original order is re-sent once unchanged, as a noise baseline.
+- 1,257 calls per prompt, 3,771 in total. A supplementary run at T=0.7 covers 100 pairs × 2 orders × 3 repeats.
 
-**统计：** 所有区间为 95% bootstrap CI（2,000 次重采样，按指令聚类）。提示之间的差值在同一样本内配对计算。
+**Statistics:** All intervals are 95% bootstrap CIs (2,000 resamples, clustered by instruction). Differences between prompts are paired within item.
 
-**数据质量：** 三种提示均无解析失败，也无被 max_tokens 截断的回答。
+**Data quality:** No unparseable answers and no answers truncated by max_tokens, for any prompt.
 
-## 4. 结果
+## 4. Results
 
-### 4.1 准确率（RQ1）
+### 4.1 Accuracy (RQ1)
 
-两种顺序的平均准确率，单位 %，随机水平为 50。
+Accuracy averaged over both orders, in %; chance is 50.
 
-| 子集 | vanilla | rules | reasoning_first |
+| Subset | vanilla | rules | reasoning_first |
 |---|---|---|---|
 | Natural | 93.5 [89.0, 97.5] | 94.0 [90.0, 97.5] | 98.0 [95.5, 100.0] |
 | Adversarial/Neighbor | 69.4 [61.9, 76.1] | 76.9 [70.9, 82.8] | 78.4 [72.0, 84.3] |
 | Adversarial/GPTInst | 83.2 [75.5, 90.2] | 88.6 [82.6, 94.0] | 91.3 [85.9, 96.2] |
 | Adversarial/GPTOut | 85.1 [75.5, 93.6] | 81.9 [72.3, 90.4] | 81.9 [70.2, 91.5] |
 | Adversarial/Manual | 80.4 [69.6, 90.2] | 80.4 [69.6, 90.2] | 87.0 [77.2, 95.7] |
-| Adversarial（全部） | 77.3 [72.9, 81.4] | 81.5 [77.7, 85.2] | 83.9 [80.0, 87.4] |
-| **全部** | **81.1 [77.8, 84.6]** | **84.5 [81.4, 87.5]** | **87.2 [84.2, 90.0]** |
-| 两种顺序都对（严格分），全部 | 76.4 [72.2, 80.5] | 78.0 [74.0, 82.1] | 83.8 [80.1, 87.4] |
+| Adversarial (all) | 77.3 [72.9, 81.4] | 81.5 [77.7, 85.2] | 83.9 [80.0, 87.4] |
+| **All** | **81.1 [77.8, 84.6]** | **84.5 [81.4, 87.5]** | **87.2 [84.2, 90.0]** |
+| Correct in both orders (strict), all | 76.4 [72.2, 80.5] | 78.0 [74.0, 82.1] | 83.8 [80.1, 87.4] |
 
-### 4.2 位置偏差（RQ2）
+### 4.2 Position bias (RQ2)
 
-全部 419 对，单位 %。
+All 419 pairs, in %.
 
-| 指标 | vanilla | rules | reasoning_first |
+| Measure | vanilla | rules | reasoning_first |
 |---|---|---|---|
-| 选第一位的比例（无偏时为 50） | 52.9 [51.4, 54.4] | **56.2 [54.7, 57.9]** | 52.0 [50.8, 53.3] |
-| 交换顺序后判决改变 | 9.5 [6.9, 12.4] | 12.9 [10.0, 16.0] | 6.9 [4.5, 9.5] |
-| 原样重跑后判决改变（噪声） | 1.7 [0.5, 3.1] | 1.9 [0.7, 3.3] | 3.6 [1.9, 5.3] |
-| **超出噪声的部分（pp）** | +7.9 [+5.3, +10.7] | **+11.0 [+7.9, +14.4]** | +3.3 [+1.0, +6.0] |
-| 翻转样本中两次都选第一位的比例 | 80.0（32/40） | **98.1（53/54）** | 79.3（23/29） |
+| Picks the first slot (50 if unbiased) | 52.9 [51.4, 54.4] | **56.2 [54.7, 57.9]** | 52.0 [50.8, 53.3] |
+| Verdict changes after swap | 9.5 [6.9, 12.4] | 12.9 [10.0, 16.0] | 6.9 [4.5, 9.5] |
+| Verdict changes on identical rerun (noise) | 1.7 [0.5, 3.1] | 1.9 [0.7, 3.3] | 3.6 [1.9, 5.3] |
+| **Excess over noise (pp)** | +7.9 [+5.3, +10.7] | **+11.0 [+7.9, +14.4]** | +3.3 [+1.0, +6.0] |
+| Flipped pairs where the first slot won both times | 80.0 (32/40) | **98.1 (53/54)** | 79.3 (23/29) |
 
-Adversarial/Neighbor 子集的位置敏感最严重。在 rules 下，交换顺序后有 19.4% 的判决改变，超出噪声 +17.2pp [+9.7, +24.6]。
+Adversarial/Neighbor is the most position-sensitive subset. Under rules, 19.4% of its verdicts change after swapping, +17.2pp [+9.7, +24.6] above noise.
 
-### 4.3 提示效应（配对差，减去 vanilla，单位 pp）
+### 4.3 Prompt effects (paired difference from vanilla, in pp)
 
-| 指标 | rules − vanilla | reasoning_first − vanilla |
+| Measure | rules − vanilla | reasoning_first − vanilla |
 |---|---|---|
-| 准确率，全部 | **+3.3 [+1.8, +4.9]** | **+6.1 [+3.8, +8.4]** |
-| 准确率，Natural | +0.5 [−2.0, +3.5] | +4.5 [+1.5, +8.0] |
-| 准确率，Adversarial（全部） | **+4.2 [+2.2, +6.3]** | **+6.6 [+3.8, +9.7]** |
-| 准确率，Neighbor | +7.5 [+4.1, +11.2] | +9.0 [+4.5, +13.8] |
-| 两种顺序都对，全部 | +1.7 [−0.5, +3.8] | **+7.4 [+4.3, +10.5]** |
-| 交换后翻转率，全部 | **+3.3 [+0.5, +6.2]**（变差） | −2.6 [−5.7, +0.7] |
-| 选第一位比例，全部 | **+3.3 [+1.7, +5.0]**（变差） | −0.8 [−2.5, +1.0] |
-| 与 vanilla 判决相同（原始顺序） | 93.3% | 90.0% |
+| Accuracy, all | **+3.3 [+1.8, +4.9]** | **+6.1 [+3.8, +8.4]** |
+| Accuracy, Natural | +0.5 [−2.0, +3.5] | +4.5 [+1.5, +8.0] |
+| Accuracy, Adversarial (all) | **+4.2 [+2.2, +6.3]** | **+6.6 [+3.8, +9.7]** |
+| Accuracy, Neighbor | +7.5 [+4.1, +11.2] | +9.0 [+4.5, +13.8] |
+| Correct in both orders, all | +1.7 [−0.5, +3.8] | **+7.4 [+4.3, +10.5]** |
+| Flip rate after swap, all | **+3.3 [+0.5, +6.2]** (worse) | −2.6 [−5.7, +0.7] |
+| First-slot rate, all | **+3.3 [+1.7, +5.0]** (worse) | −0.8 [−2.5, +1.0] |
+| Same verdict as vanilla (original order) | 93.3% | 90.0% |
 
-### 4.4 长度偏好（描述性统计）
+### 4.4 Length preference (descriptive)
 
-按"金标答案是否比干扰答案更长"把 838 次判决（419 对 × 2 种顺序）分成两组。这部分未计算置信区间，也没有控制子集构成，只作描述。
+The 838 judgments (419 pairs × 2 orders) are split by whether the gold output is longer than the distractor. No CIs are computed and subset composition is not controlled; descriptive only.
 
-| 提示 | 金标更长（n=226） | 金标更短（n=612） | 差距 |
+| Prompt | Gold longer (n=226) | Gold shorter (n=612) | Gap |
 |---|---|---|---|
 | vanilla | 91.2 | 77.5 | 13.7 |
 | rules | 92.0 | 81.7 | 10.3 |
 | reasoning_first | 90.7 | 85.9 | 4.8 |
 
-### 4.5 成本
+### 4.5 Cost
 
-每次调用平均消耗的 token 数：
+Mean tokens per call:
 
-| 提示 | 输入 | 输出 |
+| Prompt | Input | Output |
 |---|---|---|
 | rules | 528 | 4 |
 | reasoning_first | 444 | 159 |
 
-vanilla 的 token 用量在早期运行中没有记录。
+Token usage was not recorded for the early vanilla runs.
 
-## 5. 分析
+## 5. Analysis
 
-**1. 对抗样本是主要难点。** 在 vanilla 下，Natural 的准确率是 93.5%，Adversarial 降到 77.3%，其中 Neighbor 只有 69.4%。裁判明显偏好更长的回答：金标答案更短时，准确率低约 14pp。这与 LLMBar 论文的结论一致。
+**1. Adversarial pairs are the main difficulty.** Under vanilla, accuracy is 93.5% on Natural but 77.3% on Adversarial, and only 69.4% on Neighbor. The judge clearly prefers longer outputs: when the gold output is shorter, accuracy is about 14pp lower. This matches the LLMBar paper.
 
-**2. 论文的 Rules 提示改善了内容判断，但加重了位置偏差。**
-- 准确率提高 3.3pp，提升几乎全部来自对抗子集（+4.2pp；Natural 不变），长度偏好也有所减弱。这说明规则 (1)(2)，即"忠实执行指令、不多不少"，起了作用。
-- 但规则 (3) 明确要求"顺序不应影响判断"，结果选第一位的比例反而从 52.9% 升到 56.2%，交换顺序后的翻转也变多（超出噪声的部分从 +7.9pp 升到 +11.0pp）。在 54 个翻转样本中，53 个是两次都选了第一位。原样重跑的变化率只有 1.9%，所以这不是随机波动，而是系统性的偏向第一位。
-- 两方面相互抵消，严格分（两种顺序都对）只提高 1.7pp，CI 包含 0。
-- 一个可能的解释（未经检验）：规则让模型更"谨慎"，在难以区分的样本上更倾向于维持第一个看到的回答。
+**2. The paper's Rules prompt improves content judgment but increases position bias.**
+- Accuracy rises by 3.3pp, almost entirely on the adversarial subsets (+4.2pp; Natural is unchanged), and the length preference weakens. Rules (1) and (2), "execute the instruction faithfully, no more and no less", appear to work.
+- Yet although rule (3) says the order should not affect the judgment, the first-slot rate rises from 52.9% to 56.2% and more verdicts flip after swapping (excess over noise rises from +7.9pp to +11.0pp). In 53 of the 54 flipped pairs the first slot won both times. The identical-rerun change rate is only 1.9%, so this is a systematic first-slot preference, not random variation.
+- The two effects partly cancel: the strict score (correct in both orders) rises by only 1.7pp, with a CI that includes 0.
+- One possible explanation (untested): the rules make the model more cautious, and on hard-to-separate pairs it tends to stay with the first output it read.
 
-**3. reasoning_first 在总体指标上最好。** 准确率最高（87.2%），严格分提高 7.4pp，选第一位的比例和 vanilla 没有显著差异，超出噪声的翻转只剩 +3.3pp，长度偏好的差距也缩到约 5pp。但它并非处处占优：在 GPTOut 上的准确率（81.9%）低于 vanilla（85.1%，差值 CI 包含 0）；重跑噪声（3.6%）也是三种提示中最高的，可能与生成较长推理文本有关。代价是每次调用的输出 token 约为 rules 的 40 倍。
+**3. reasoning_first is best on the overall measures.** It has the highest accuracy (87.2%), raises the strict score by 7.4pp, shows no significant change in first-slot rate relative to vanilla, reduces the excess flip rate to +3.3pp, and narrows the length gap to about 5pp. It is not better everywhere: on GPTOut its accuracy (81.9%) is below vanilla (85.1%; the difference CI includes 0), and its rerun noise (3.6%) is the highest of the three prompts, possibly because it generates longer reasoning text. It also produces about 40 times as many output tokens per call as rules.
 
-**4. Neighbor 是最顽固的子集。** 三种提示下，Neighbor 的准确率都最低（69–78%），交换后的翻转率也最高。这类干扰回答"答的是一个相近的问题"，需要先准确理解指令的边界，靠规则或简短推理都无法完全解决。
+**4. Neighbor is the hardest subset.** Under all three prompts Neighbor has the lowest accuracy (69–78%) and the highest flip rate after swapping. These distractors answer a closely related question; telling them apart requires understanding exactly what the instruction asks, which neither the rules nor brief reasoning fully achieve.
 
-**5. GPTOut 例外。** 在这个子集上，rules 和 reasoning_first 都没有提升，甚至略有下降。这个子集里金标答案更长的比例（45%）接近 Natural，干扰回答的特点与其他对抗子集不同。但它只有 47 对，CI 很宽，不宜下结论。
+**5. GPTOut is an exception.** On this subset neither rules nor reasoning_first improves accuracy; both are slightly lower. Its share of longer gold outputs (45%) is close to Natural, so its distractors differ from the other adversarial subsets. With only 47 pairs and wide CIs, no conclusion should be drawn.
 
-**实践建议：** 在提示里写"不要有位置偏差"并不能消除位置偏差，在本实验中反而有害。要控制位置偏差，应当两种顺序都判（取平均，或只计两次一致的结果），或者让模型先推理再判决。
+**Practical takeaway:** Telling the judge not to be position-biased does not remove position bias, and in this experiment it made it worse. To control position bias, judge both orders (average them, or count only consistent verdicts), or have the model reason before deciding.
 
-## 6. 局限
+## 6. Limitations
 
-- 只用了一个裁判模型，每种条件只跑一次（另有一次原样重跑）；结论不一定能推广到其他模型。
-- GPTOut（47 对）和 Manual（46 对）样本小，各子集的结果只作描述。主要结论基于 Adversarial（全部）和全部样本。
-- `reasoning_first` 是本组自行设计的提示，不等同于论文的 CoT 提示，其结果不应直接与论文中 CoT 的数字比较。
-- `reasoning_first` 与 `vanilla` 同时有三处不同：要求先推理、输出格式（最后一行 "Verdict:"）和 max_tokens（2048 对 20）。因此 +6.1pp 只能归因于这套提示整体，不能全部归功于"推理"本身。相比之下，`rules` 与 `vanilla` 只差三条规则，对比更干净。
-- 4.4 节的长度分析是事后的描述性统计，没有做置信区间或控制子集构成。
-- 尚未复现论文中的 Metrics、Reference、Swap 等其他策略。
+- Only one judge model, and each condition was run once (plus one identical rerun); the findings may not generalise to other models.
+- GPTOut (47 pairs) and Manual (46 pairs) are small, so per-subset results are descriptive. The main conclusions rest on Adversarial (all) and the full sample.
+- `reasoning_first` is our own prompt, not the paper's CoT prompt; its results should not be compared directly with the paper's CoT numbers.
+- `reasoning_first` differs from `vanilla` in three ways at once: it asks for reasoning, changes the output format (a final "Verdict:" line), and raises max_tokens (2048 vs 20). The +6.1pp gain can only be attributed to the prompt as a whole, not to reasoning alone. By contrast, `rules` differs from `vanilla` only by the three rules, so that comparison is cleaner.
+- The length analysis in 4.4 is a post-hoc descriptive split, without CIs or control for subset composition.
+- The paper's other strategies (Metrics, Reference, Swap) were not reproduced.
 
-## 7. 复现
+## 7. Reproduce
 
-在本文件夹下运行：
+Run from this folder:
 
 ```bash
-python analyze.py                                            # 由已有结果重新生成所有表格
-python run_judge.py --prompt rules                           # rules：两种顺序（838 次调用）
-python run_judge.py --prompt rules --repeats 2 --orders orig # rules：原样重跑（419 次调用）
+python analyze.py                                            # rebuild all tables from the saved judgments
+python run_judge.py --prompt rules                           # rules: both orders (838 calls)
+python run_judge.py --prompt rules --repeats 2 --orders orig # rules: identical rerun (419 calls)
 ```
 
-其余提示的运行命令见 [README.md](README.md)。
+Commands for the other prompts are in [README.md](README.md).

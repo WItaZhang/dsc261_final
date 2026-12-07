@@ -15,7 +15,7 @@ Full write-up: [report.md](report.md) · All result tables: [results.md](results
 | `judgments_t07.jsonl` | Supplementary run at T=0.7: 100 pairs × 2 orders × 3 repeats (vanilla prompt) |
 | `config.json` | Exact prompts, max_tokens and the settings/date of every run |
 | `results.md` | All result tables with 95% cluster-bootstrap CIs |
-| `report.md` | Experiment report (Chinese) |
+| `report.md` | Experiment report |
 | `flip_examples_neighbor.csv` | Neighbor items whose verdict flips after swapping (vanilla), for error analysis |
 
 ## Prompts
