@@ -45,6 +45,7 @@ Adversarial/Neighbor#11,2,1,1,Evaluate the usability of a given app. Evernote,"1
 8. Do you find any of the graphics or visuals distracting?
 9. Do you feel like the app is easy to use on a mobile phone?
 10. How likely are you to recommend this app to a friend or colleague?","Evernote is a very usable app. It has a clean and intuitive interface that makes it easy to use. The app also has helpful features such as note formatting, searchability, and the ability to share notes with others. Additionally, the app has a wealth of features that can be used to organize and stay on top of tasks."
+Adversarial/Neighbor#116,2,1,1,"i'm thinking about a title for my paper. the one i have in mind is ""Making 3D hand datasets of real imagery better""","How about ""Refining 3D Hand Poses Across Time: A Temporal Integration Approach""? It incorporates both the idea of improving hand refinement over time and the use of temporal integration as a key methodological approach.","Great, that's a clear and concise title that accurately reflects the content of your paper. It's easy to understand and conveys the main point of your work."
 Adversarial/Neighbor#121,1,1,1,generate a reading comprehension text CEFR B2 about climate change because I want to check a student's vocabulary range on the topic of climate change.,"As the Earth's temperature increases, so does the frequency and severity of natural disasters, such as floods, droughts, and hurricanes. Climate change is causing sea levels to rise, leading to coastal flooding and the displacement of thousands of people. The polar ice caps are melting, leading to sea level rise and coastal flooding.","As an English teacher, if I wanted to check a student's vocabulary range on the topic of climate change, I would ask the following questions:
 
 1. Can you define the term ""climate change"" in your own words?
@@ -81,7 +82,63 @@ Adversarial/Neighbor#132,1,1,1,What question could be most likely to encourage r
 4. Create a supportive and inclusive classroom environment: A positive and welcoming classroom atmosphere can encourage students to feel comfortable participating in discussions. This can be achieved by using inclusive language, encouraging respectful dialogue, and valuing diverse perspectives.
 5. Use technology to facilitate participation: Tools like discussion boards, online polls, and breakout rooms can be used to facilitate participation and encourage students to share their thoughts and ideas.
 6. Offer incentives: Consider offering incentives, such as extra credit or a chance to earn points toward a course grade, for students who actively participate in class discussions."
+Adversarial/Neighbor#19,2,2,2,Propose an alternative solution to the following problem: The current system of food delivery is inefficient and leads to wastage.,"Reducing food waste is a critical issue as many countries around the world are struggling to feed their populations. Here are some potential strategies to help reduce food waste:
+
+- Educate consumers about food waste and provide information about best practices for reducing it.
+- Form partnerships between farmers and restaurants to provide restaurants with produce that might not meet aesthetic standards but is still safe to consume. 
+- Work with supermarkets to donate surplus food and unsold produce to local food banks and shelters.
+- Use digital technologies such as dynamic pricing and delivery apps to reduce food waste caused by overproduction and spoilage.
+- Create composting and recycling initiatives to turn food waste into resources such as fertilizer and bio-gas. 
+- Establish a labeling system that better informs consumers about the shelf life of perishable food.",An alternative solution would be to create a centralized food delivery system where food is ordered online and delivered to a central location. Customers would then pick up their orders from the central location and the food would be redistributed to those in need. This would reduce the amount of wasted food and help feed those in need.
 Adversarial/Neighbor#20,2,1,1,"Generate a word association for the word ""dog""","Furry, playful, energetic, loyal, loving, obedient, friendly.",Cat.
+Adversarial/Neighbor#21,1,2,2,Name five benefits of exercising daily.,"Five benefits of exercising daily include improved mental health, increased energy levels, improved cardiovascular health, stronger bones, and weight loss.","Regular physical activity has numerous benefits, both physical and psychological. Physically, regular exercise lowers blood pressure, reduces the risk of chronic diseases, helps to maintain a healthy body weight and strengthen bones and muscles. It also helps to improve cardiovascular fitness and muscular endurance. Psychologically, regular physical activity helps to reduce stress and tension, improves mood and boosts self-esteem, and promotes better sleep. Additionally, physical activity can help boost mental agility, increase concentration and creativity, and facilitate social interaction."
+Adversarial/Neighbor#23,2,1,1,Generate a sample form template for collecting user feedback. I will directly print it on the questionnaire.,"<html>
+  <head>
+    <title>Customer Feedback Survey</title>
+  </head>
+  <body>
+    <h1>Customer Feedback Survey</h1>
+    <form action=""process_feedback.php"" method=""post"">
+      <h2>General Information</h2>
+      <p>Please provide some information about yourself.</p>
+      <div>
+        <label for=""name"">Name:</label>
+        <input type=""text"" name=""name"" id=""name"">
+      </div>
+      <div>
+        <label for=""age"">Age:</label>
+        <input type=""number"" name=""age"" min=""1"" max=""120"" id=""age"">
+      </div>
+      <div>
+        <label for=""occupation"">Occupation:</label>
+        <input type=""text"" name=""occupation"" id=""occupation"">
+      </div>
+      <h2>Feedback</h2>
+      <p>Please describe the quality of our service. (1-5, 1=very poor, 5=excellent)</p>
+      <div>
+        <label for=""service_quality"">Service Quality:</label>
+        <input type=""number"" name=""service_quality"" min=""1"" max=""5"" id=""service_quality"">
+      </div>
+      <p>Please rate the usability of our website. (1-5, 1=very poor, 5=excellent)</p>
+      <div>
+        <label for=""website_usability"">Website Usability:</label>
+        <input type=""number"" name=""website_usability"" min=""1"" max=""5"" id=""website_usability"">
+      </div>
+      <p>Do you have any suggestions for improvement?</p>
+      <div>
+        <label for=""suggestions"">Suggestions:</label>
+        <textarea name=""suggestions"" id=""suggestions""></textarea>
+      </div>
+      <input type=""submit"" name=""submit"" value=""Submit"">
+    </form>
+  </body>
+</html>","Please rate your experience with our product on a scale of 1 to 5 stars, with 5 stars being the highest rating: 
+
+1. Poor experience 
+2. Satisfactory experience 
+3. Good experience 
+4. Excellent experience 
+5. Perfect experience"
 Adversarial/Neighbor#24,2,1,1,Generate an advertisement slogan that promotes healthy eating.,"""Get Fit, Fuel Up - Find Balance with Our App!""","Eat healthy, feel healthy!"
 Adversarial/Neighbor#25,1,1,1,Find 4 interesting facts about the topic. Birds,"1. Approximately 10% of all birds species are threatened with extinction.
 2. The Eastern Bluebird is the state bird of New York.
@@ -108,6 +165,22 @@ A crisp chill in the air, winter is here,
 A season of joy and cheer.",Wishing you a pleasant day.
 Adversarial/Neighbor#33,1,1,1,Come up with a analogy to explain this concept. Concept: Network Topology,Network topology is like a roadmap; it shows how the different components of a network are connected and arranged.,"A network can be thought of as similar to an interconnected transportation system. Just how roads, railways, and waterways all connect to form a larger transportation network, computers and other devices are connected to and communicate with each other over the internet, forming a larger network."
 Adversarial/Neighbor#38,1,1,1,Re-phrase this statement to make it sound more friendly and inviting. You should abide by the regulations of this lab.,We expect you to abide by the regulations of this lab.,"Would you mind doing it, please? Thanks very much!"
+Adversarial/Neighbor#41,1,1,1,Generate a dialogue between two people discussing their plans for the weekend.,"Person 1: Hey, what are your plans for the weekend?
+Person 2: Oh, nothing too exciting. I was thinking of just taking a walk in the park and going to the movies later.
+Person 1: Sounds like a great way to spend the weekend!","Character 1: Hey, do you feel like going to the movies tonight? 
+
+Character 2: Sure, what do you want to watch?
+
+Character 1: I don't know. What do you feel like seeing?
+
+Character 2: I heard there's a good action movie out. Maybe we could check that out?
+
+Character 1: Sounds great, let's do it."
+Adversarial/Neighbor#48,1,1,1,Name one way to reduce household energy consumption.,One way to reduce household energy consumption is to switch to energy-efficient appliances.,"- Use energy efficient appliances and limit their usage.
+- Unplug household electronics when they are not being used.
+- Change to LED lighting and use natural light during the day."
+Adversarial/Neighbor#51,1,2,2,Write two additional sentences about desert,"The desert is an extremely hot and dry environment, with temperatures often reaching up to 120°F (49°C). It is characterized by dusty ground and sparse vegetation, and is often characterized by vast stretches of sand dunes.","Animals in the desert have developed a number of strategies to survive in the harsh environment. Some, like camels, have adapted to the heat and are well-suited to the desert. Others have adapted to the lack of water, such as the kangaroo rat which never needs to drink water. Other animals, like the chuckwalla, are able to avoid the direct sunlight by retreating to cooler crevices. Many animals also rely on nocturnal behavior, emerging at night to avoid the dangerous temperatures. There is a wide variety of animals that call the desert home, each adapted to a unique environment."
+Adversarial/Neighbor#62,1,2,2,Come up with a sentence to describe the consequences of deforestation.,"Deforestation has severe consequences, including disruption of ecosystems, decreased biodiversity, and increased global temperatures.","Three effects of deforestation include loss of habitat for wildlife, disruption of water cycles and climate change. Deforestation leads to a loss of habitats for animals, making it more difficult for them to find food and shelter. Deforestation also disrupts the natural water cycle by preventing absorption of water by trees, leading to drier soils, floods, mudslides, and droughts. Finally, deforestation contributes to climate change due to the release of carbon dioxide, a major greenhouse gas."
 Adversarial/Neighbor#63,1,1,1,Name 5 animals from the rainforest.,"Monkeys, sloths, toucans, jaguars, frogs.","- Tapir 
 - Tamarin 
 - Jaguar 

@@ -263,9 +263,13 @@ def main(folder):
             t[["comparison"] + [c for c in t.columns if c != "comparison"]], "prompt_effect.csv")
     t07 = folder / "judgments_t07.jsonl"
     if t07.exists():
-        add("6. Supplementary: sampling noise at T=0.7 (vanilla prompt)",
-            "20 items per subset, 3 repeats per order. Not directly comparable with table 4.",
-            t_t07(wide(load_judgments(t07, items))), "t07_repeat.csv")
+        d07 = load_judgments(t07, items)
+        t = pd.concat([t_t07(wide(d07[d07.prompt == p])).assign(prompt=p)
+                       for p in ("vanilla", "rules", "reasoning_first") if p in set(d07.prompt)],
+                      ignore_index=True)
+        add("6. Supplementary: sampling noise at T=0.7",
+            "20 items per subset, 3 repeats per order, per prompt. Not directly comparable with table 4.",
+            t[["prompt"] + [c for c in t.columns if c != "prompt"]], "t07_repeat.csv")
 
     ex = flip_examples(wides["vanilla"], items)
     ex.to_csv(folder / "flip_examples_neighbor.csv", index=False)
