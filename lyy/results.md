@@ -1,4 +1,4 @@
-# LLMBar results: deepseek-flash
+# LLMBar results
 
 Judge: DeepSeek-V4.1-Flash (non-thinking), T=0. 419 pairs, 418 unique instructions. Values are % with 95% cluster-bootstrap CIs (2000 resamples over instructions).
 

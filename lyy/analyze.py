@@ -1,13 +1,12 @@
 """Compute every number reported for the LLMBar experiments.
 
-Run from the llmbar/ folder:
-  python analyze.py                         # default: results/deepseek-flash
-  python analyze.py results/<other-tag>
+Run from this folder:
+  python analyze.py
 
 Reads   judgments.jsonl             per prompt (vanilla, reasoning_first, rules): repeat 0 in both orders and
                                     an identical rerun of the original order (repeat 1), all at T=0
-        judgments_t07_repeat.jsonl  Exp 4, supplementary (20 items/split, 3 repeats, T=0.7)
-Writes  summary.md and one CSV per table, in the same folder.
+        judgments_t07.jsonl         Exp 4, supplementary (20 items/split, 3 repeats, T=0.7)
+Writes  results.md (all tables) and flip_examples_neighbor.csv, in this folder.
 
 All values are percentages. Intervals are 95% cluster-bootstrap CIs (2000 resamples),
 resampling instructions: one instruction appears in two items, so items are not fully independent.
@@ -20,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent  # llmbar/
+ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 B, SEED = 2000, 0
 SUBSETS = ["Natural", "Adversarial/Neighbor", "Adversarial/GPTInst", "Adversarial/GPTOut", "Adversarial/Manual"]
@@ -220,7 +219,6 @@ def main(folder):
     sections = []
 
     def add(title, note, t, csv):
-        t.to_csv(folder / csv, index=False)
         sections.append(f"## {title}\n\n{note}\n\n{md(t)}")
         print(f"\n=== {title} ===\n{t.to_string(index=False)}")
 
@@ -263,7 +261,7 @@ def main(folder):
             "\"Same verdict\" is how often the two prompts pick the same output in the original order. "
             "vanilla = LLMBar Vanilla_NoRules; rules = LLMBar Vanilla (with the paper's three rules).",
             t[["comparison"] + [c for c in t.columns if c != "comparison"]], "prompt_effect.csv")
-    t07 = folder / "judgments_t07_repeat.jsonl"
+    t07 = folder / "judgments_t07.jsonl"
     if t07.exists():
         add("6. Supplementary: sampling noise at T=0.7 (vanilla prompt)",
             "20 items per subset, 3 repeats per order. Not directly comparable with table 4.",
@@ -286,12 +284,12 @@ def main(folder):
                     f"\n\nFlipped Neighbor items for error analysis (vanilla): "
                     f"flip_examples_neighbor.csv ({len(ex)} items).")
     w = next(iter(wides.values()))
-    header = (f"# LLMBar results: {folder.name}\n\nJudge: DeepSeek-V4.1-Flash (non-thinking), T=0. "
+    header = (f"# LLMBar results\n\nJudge: DeepSeek-V4.1-Flash (non-thinking), T=0. "
               f"{len(w)} pairs, {w.cluster.nunique()} unique instructions. "
               f"Values are % with 95% cluster-bootstrap CIs ({B} resamples over instructions).")
-    (folder / "summary.md").write_text(header + "\n\n" + "\n\n".join(sections) + "\n")
-    print(f"\nwrote {folder / 'summary.md'}")
+    (folder / "results.md").write_text(header + "\n\n" + "\n\n".join(sections) + "\n")
+    print(f"\nwrote {folder / 'results.md'}")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "deepseek-flash")
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT)

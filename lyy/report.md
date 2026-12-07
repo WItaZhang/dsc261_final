@@ -1,6 +1,6 @@
 # LLMBar 实验报告：LLM 裁判能否可靠地判断指令遵循？
 
-裁判模型：DeepSeek-V4.1-Flash（非思考模式），T=0 · 数据：LLMBar（Zeng et al., ICLR 2024），419 对 · 所有数字由 `analyze.py` 生成，完整表格见 [summary.md](../results/deepseek-flash/summary.md)
+裁判模型：DeepSeek-V4.1-Flash（非思考模式），T=0 · 数据：LLMBar（Zeng et al., ICLR 2024），419 对 · 所有数字由 `analyze.py` 生成，完整表格见 [results.md](results.md)
 
 ## 1. 实验目标
 
@@ -137,7 +137,7 @@ vanilla 的 token 用量在早期运行中没有记录。
 
 ## 7. 复现
 
-在 `llmbar/` 目录下运行：
+在本文件夹下运行：
 
 ```bash
 python analyze.py                                            # 由已有结果重新生成所有表格
@@ -145,4 +145,4 @@ python run_judge.py --prompt rules                           # rules：两种顺
 python run_judge.py --prompt rules --repeats 2 --orders orig # rules：原样重跑（419 次调用）
 ```
 
-其余提示的运行命令见 [README.md](../README.md)。
+其余提示的运行命令见 [README.md](README.md)。

@@ -3,18 +3,18 @@
 Runs each pair in original + swapped order (position bias), optionally repeats
 (stability). Results are appended to a jsonl so the run can be resumed.
 
-Run from the llmbar/ folder. The key is read from DEEPSEEK_API_KEY or llmbar/.env.
+Run from this folder. The key is read from DEEPSEEK_API_KEY or a .env file here (DEEPSEEK_API_KEY=sk-...).
   python run_judge.py --limit 10                       # smoke test
   python run_judge.py                                  # Exp 1+2: 419 pairs x both orders, temperature 0
   python run_judge.py --repeats 2 --orders orig        # Exp 3: identical rerun of the original order (noise floor)
   python run_judge.py --prompt reasoning_first                       # Exp 5: reasoning-first prompt, both orders
   python run_judge.py --prompt reasoning_first --repeats 2 --orders orig   # Exp 5 noise floor
   python run_judge.py --repeats 3 --temperature 0.7 --per-split 20 \
-         --out results/deepseek-flash/judgments_t07_repeat.jsonl   # Exp 4 (supplementary)
-All runs write to results/deepseek-flash/ by default; each run is logged in config.json there.
+         --out judgments_t07.jsonl   # Exp 4 (supplementary)
+All runs append to judgments.jsonl by default; each run is logged in config.json.
 
 OpenRouter (pinned snapshot, key from OPENROUTER_API_KEY):
-  python run_judge.py --provider openrouter --out results/results_or.jsonl
+  python run_judge.py --provider openrouter --out judgments_openrouter.jsonl
 """
 import argparse, datetime, json, os, random, re, time, urllib.request
 from pathlib import Path
@@ -23,7 +23,7 @@ from openai import OpenAI  # pip install openai
 RAW = "https://raw.githubusercontent.com/princeton-nlp/LLMBar/main/Dataset/LLMBar"
 SPLITS = ["Natural", "Adversarial/Neighbor", "Adversarial/GPTInst",
           "Adversarial/GPTOut", "Adversarial/Manual"]
-ROOT = Path(__file__).resolve().parent  # llmbar/ (scripts live directly in this folder)
+ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 
 # Vanilla pairwise prompt, following the LLMBar paper.
@@ -144,7 +144,7 @@ def main():
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--per-split", type=int, default=None, help="sample N items per split")
     ap.add_argument("--limit", type=int, default=None, help="total item cap (smoke test)")
-    ap.add_argument("--out", default=str(ROOT / "results" / "deepseek-flash" / "judgments.jsonl"))
+    ap.add_argument("--out", default=str(ROOT / "judgments.jsonl"))
     ap.add_argument("--prompt", choices=list(PROMPTS), default="vanilla")
     ap.add_argument("--orders", nargs="+", choices=["orig", "swap"], default=["orig", "swap"],
                     help="presentation orders to run (use --orders orig for the rerun)")
