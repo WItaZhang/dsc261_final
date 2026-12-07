@@ -1,0 +1,4 @@
+subset,n,repeat changes (any of 3 runs),repeat changes (run 1 vs 2),verdict changes (swap order),"acc (orig order, run 1)"
+Natural,20,5.0,5.0,5.0,90.0
+Adversarial (all),80,6.2,3.8,16.2,70.0
+ALL,100,6.0,4.0,14.0,74.0

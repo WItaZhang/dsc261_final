@@ -1,0 +1,22 @@
+prompt,subset,flipped,first slot both times,second slot both times,first-slot share of flips
+vanilla,Natural,7,3,4,42.9
+vanilla,Adversarial/Neighbor,18,16,2,88.9
+vanilla,Adversarial/GPTInst,5,4,1,80.0
+vanilla,Adversarial/GPTOut,4,4,0,100.0
+vanilla,Adversarial/Manual,6,5,1,83.3
+vanilla,Adversarial (all),33,29,4,87.9
+vanilla,ALL,40,32,8,80.0
+reasoning_first,Natural,2,2,0,100.0
+reasoning_first,Adversarial/Neighbor,18,13,5,72.2
+reasoning_first,Adversarial/GPTInst,4,4,0,100.0
+reasoning_first,Adversarial/GPTOut,3,2,1,66.7
+reasoning_first,Adversarial/Manual,2,2,0,100.0
+reasoning_first,Adversarial (all),27,21,6,77.8
+reasoning_first,ALL,29,23,6,79.3
+rules,Natural,8,8,0,100.0
+rules,Adversarial/Neighbor,26,25,1,96.2
+rules,Adversarial/GPTInst,7,7,0,100.0
+rules,Adversarial/GPTOut,7,7,0,100.0
+rules,Adversarial/Manual,6,6,0,100.0
+rules,Adversarial (all),46,45,1,97.8
+rules,ALL,54,53,1,98.1
