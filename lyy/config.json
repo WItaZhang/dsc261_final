@@ -23,7 +23,7 @@
     },
     {
       "date": "2026-11-20",
-      "file": "judgments_t07_repeat.jsonl",
+      "file": "judgments_t07.jsonl",
       "provider": "deepseek",
       "model": "deepseek-chat",
       "per_split": 20,
