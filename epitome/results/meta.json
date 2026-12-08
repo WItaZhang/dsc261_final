@@ -1,0 +1,6 @@
+{
+ "requested_model": "deepseek-chat",
+ "served_model": "deepseek-flash",
+ "date": "2026-11-23",
+ "temperature": 0.0
+}

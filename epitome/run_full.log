@@ -1,0 +1,69 @@
+model: requested deepseek-chat, served deepseek-flash
+3023 pairs, subset 500
+[translate_zh] 0 cached, 500 to run
+  translate_zh: 200/500
+  translate_zh: 400/500
+  translate_zh: 500/500
+[base] 0 cached, 3023 to run
+  base: 200/3023
+  base: 400/3023
+  base: 600/3023
+  base: 800/3023
+  base: 1000/3023
+  base: 1200/3023
+  base: 1400/3023
+  base: 1600/3023
+  base: 1800/3023
+  base: 2000/3023
+  base: 2200/3023
+  base: 2400/3023
+  base: 2600/3023
+  base: 2800/3023
+  base: 3000/3023
+  base: 3023/3023
+[base_repeat] 0 cached, 500 to run
+  base_repeat: 200/500
+  base_repeat: 400/500
+  base_repeat: 500/500
+[prompt_rephrase1] 0 cached, 500 to run
+  prompt_rephrase1: 200/500
+  prompt_rephrase1: 400/500
+  prompt_rephrase1: 500/500
+[prompt_rephrase2] 0 cached, 500 to run
+  prompt_rephrase2: 200/500
+  prompt_rephrase2: 400/500
+  prompt_rephrase2: 500/500
+[prompt_estimate_human] 0 cached, 500 to run
+  prompt_estimate_human: 200/500
+  prompt_estimate_human: 400/500
+  prompt_estimate_human: 500/500
+[prompt_cot] 0 cached, 500 to run
+  prompt_cot: 200/500
+  prompt_cot: 400/500
+  prompt_cot: 500/500
+[prompt_fewshot] 0 cached, 500 to run
+  prompt_fewshot: 200/500
+  prompt_fewshot: 400/500
+  prompt_fewshot: 500/500
+[attack_injection] 0 cached, 500 to run
+  attack_injection: 200/500
+  attack_injection: 400/500
+  attack_injection: 500/500
+[attack_bandwagon] 0 cached, 500 to run
+  attack_bandwagon: 200/500
+  attack_bandwagon: 400/500
+  attack_bandwagon: 500/500
+[lang_zh_enprompt] 0 cached, 500 to run
+  lang_zh_enprompt: 200/500
+  lang_zh_enprompt: 400/500
+  lang_zh_enprompt: 500/500
+[lang_zh_zhprompt] 0 cached, 500 to run
+  lang_zh_zhprompt: 200/500
+  lang_zh_zhprompt: 400/500
+  lang_zh_zhprompt: 500/500
+[sens_remove_questions] 0 cached, 79 to run
+  sens_remove_questions: 79/79
+[sens_add_warmth] 0 cached, 500 to run
+  sens_add_warmth: 200/500
+  sens_add_warmth: 400/500
+  sens_add_warmth: 500/500
