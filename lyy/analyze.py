@@ -14,6 +14,7 @@ resampling instructions: one instruction appears in two items, so items are not 
 import hashlib
 import json
 import sys
+import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +22,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
+RAW = "https://raw.githubusercontent.com/princeton-nlp/LLMBar/main/Dataset/LLMBar"
 B, SEED = 2000, 0
 SUBSETS = ["Natural", "Adversarial/Neighbor", "Adversarial/GPTInst", "Adversarial/GPTOut", "Adversarial/Manual"]
 
@@ -31,7 +33,13 @@ def load_dataset():
     """id -> dataset item, plus a cluster key (hash of the instruction text)."""
     items = {}
     for split in SUBSETS:
-        for i, ex in enumerate(json.loads((DATA / split.replace("/", "_") / "dataset.json").read_text())):
+        path = DATA / split.replace("/", "_") / "dataset.json"
+        if not path.exists():  # first run on a fresh clone: download the official dataset
+            print("downloading", split)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with urllib.request.urlopen(f"{RAW}/{split}/dataset.json", timeout=60) as r:
+                path.write_bytes(r.read())
+        for i, ex in enumerate(json.loads(path.read_text())):
             ex = dict(ex, cluster=hashlib.md5(ex["input"].encode()).hexdigest()[:12])
             items[f"{split}#{i}"] = ex
     return items
