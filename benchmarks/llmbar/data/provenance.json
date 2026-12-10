@@ -1,0 +1,38 @@
+{
+  "upstream": "https://github.com/princeton-nlp/LLMBar",
+  "commit": "900616bff90b6c6c8e1681f7d079250637c55992",
+  "retrieved_at_utc": "2026-12-10T23:45:01.048234+00:00",
+  "description": "Official LLMBar inputs, frozen for offline reanalysis. Existing saved judgment IDs and labels are checked against this snapshot.",
+  "files": [
+    {
+      "path": "data/Natural/dataset.json",
+      "source_url": "https://raw.githubusercontent.com/princeton-nlp/LLMBar/900616bff90b6c6c8e1681f7d079250637c55992/Dataset/LLMBar/Natural/dataset.json",
+      "sha256": "f7127b7aa78104cb8e03a2b1b3ac0077e95b125714dd441a8ee63666145a3375",
+      "items": 100
+    },
+    {
+      "path": "data/Adversarial_Neighbor/dataset.json",
+      "source_url": "https://raw.githubusercontent.com/princeton-nlp/LLMBar/900616bff90b6c6c8e1681f7d079250637c55992/Dataset/LLMBar/Adversarial/Neighbor/dataset.json",
+      "sha256": "6712c7eda6342602e0bc7c06c282fa95e2110d4e741a284026a62d937f9780a0",
+      "items": 134
+    },
+    {
+      "path": "data/Adversarial_GPTInst/dataset.json",
+      "source_url": "https://raw.githubusercontent.com/princeton-nlp/LLMBar/900616bff90b6c6c8e1681f7d079250637c55992/Dataset/LLMBar/Adversarial/GPTInst/dataset.json",
+      "sha256": "1002425f73c2cf54b6e6de99bce3f6c60fa2a17d13194772e37d7481c1351d42",
+      "items": 92
+    },
+    {
+      "path": "data/Adversarial_GPTOut/dataset.json",
+      "source_url": "https://raw.githubusercontent.com/princeton-nlp/LLMBar/900616bff90b6c6c8e1681f7d079250637c55992/Dataset/LLMBar/Adversarial/GPTOut/dataset.json",
+      "sha256": "1ff56e520d7607750a9866a3be0f5b850392ca4477a1f69d80f32bd3e310f561",
+      "items": 47
+    },
+    {
+      "path": "data/Adversarial_Manual/dataset.json",
+      "source_url": "https://raw.githubusercontent.com/princeton-nlp/LLMBar/900616bff90b6c6c8e1681f7d079250637c55992/Dataset/LLMBar/Adversarial/Manual/dataset.json",
+      "sha256": "0d9598769a39cdbbd265778c37e49939d41d5f76dcfb17bd75dcfa07516d3837",
+      "items": 46
+    }
+  ]
+}

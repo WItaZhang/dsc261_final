@@ -1,0 +1,11 @@
+{
+  "data/Adversarial_GPTInst/dataset.json": "1002425f73c2cf54b6e6de99bce3f6c60fa2a17d13194772e37d7481c1351d42",
+  "data/Adversarial_GPTOut/dataset.json": "1ff56e520d7607750a9866a3be0f5b850392ca4477a1f69d80f32bd3e310f561",
+  "data/Adversarial_Manual/dataset.json": "0d9598769a39cdbbd265778c37e49939d41d5f76dcfb17bd75dcfa07516d3837",
+  "data/Adversarial_Neighbor/dataset.json": "6712c7eda6342602e0bc7c06c282fa95e2110d4e741a284026a62d937f9780a0",
+  "data/Natural/dataset.json": "f7127b7aa78104cb8e03a2b1b3ac0077e95b125714dd441a8ee63666145a3375",
+  "data/provenance.json": "b307012c3a10bce1a67c605d0c7703862b9bc29207cd4e0435e02af7e10454ee",
+  "records/config.json": "40767e01fa68ada071b4c8bcba34b6195f27ce950beea123af8d36cb50de140c",
+  "records/judgments.jsonl": "4741c1acf1123835708bfe58ab8d1112816d3a638baa186f58b832d8c163049e",
+  "records/judgments_t07.jsonl": "695c8c2dfbf6f7d933ec630acbf87da29549485a0f3ec867324af2db1758276c"
+}

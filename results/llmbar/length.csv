@@ -1,0 +1,4 @@
+prompt,gold longer (n judgments),gold shorter (n judgments),gap (pp)
+vanilla,90.7 (226),77.8 (612),12.9
+reasoning_first,89.8 (226),86.6 (612),3.2
+rules,89.8 (226),82.0 (612),7.8

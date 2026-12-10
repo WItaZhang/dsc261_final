@@ -1,0 +1,20 @@
+{
+  "pairs": 419,
+  "instructions": 418,
+  "calls": 3771,
+  "supplementary_calls": 1800,
+  "prompts": {
+    "vanilla": {
+      "accuracy": 0.8126491646778043,
+      "both_orders_accuracy": 0.7517899761336515
+    },
+    "reasoning_first": {
+      "accuracy": 0.8747016706443914,
+      "both_orders_accuracy": 0.8400954653937948
+    },
+    "rules": {
+      "accuracy": 0.8412887828162291,
+      "both_orders_accuracy": 0.7708830548926014
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "sampled_pairs": 500,
+  "pairs_with_both_outputs": 500,
+  "parseable_pairs": 495,
+  "full_sample_agreement": 0.6393939393939394,
+  "full_sample_agreement_ci95": [
+    0.5978911886457717,
+    0.6822756353617786
+  ],
+  "filtered_pairs": 311,
+  "filtered_agreement": 0.9067524115755627,
+  "position_consistency": 0.8808080808080808,
+  "length_coefficient": 0.3752875908450372,
+  "length_coefficient_ci95": [
+    0.10245038837316783,
+    0.6481247933169065
+  ],
+  "authorship": {
+    "gpt4_human_gap": 0.0766223297057638,
+    "gpt4_human_gap_ci95": [
+      0.04972278015109002,
+      0.10347305525263539
+    ],
+    "gpt4_human_pairs": 827,
+    "controlled_pairs": 222,
+    "GPT-4 gap (judge - human)": {
+      "estimate": 0.035998498498498496,
+      "ci95": [
+        -0.0052487939620292565,
+        0.07897621956919461
+      ]
+    },
+    "DeepSeek gap (judge - human)": {
+      "estimate": 0.04050300300300299,
+      "ci95": [
+        -8.770660492636353e-05,
+        0.081634026092233
+      ]
+    },
+    "Self-preference (GPT-4 - DeepSeek)": {
+      "estimate": -0.0045045045045045045,
+      "ci95": [
+        -0.03960505081345139,
+        0.028939960895361355
+      ]
+    }
+  },
+  "repeat": {
+    "pairs": 100,
+    "within_order_agreement": 0.8713194444444444,
+    "across_order_agreement": 0.8109333333333333,
+    "excess": 0.06038611111111111,
+    "excess_ci95": [
+      0.02630971817691477,
+      0.1002169024474132
+    ]
+  }
+}

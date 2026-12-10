@@ -1,0 +1,128 @@
+{
+  "benchmark": "mtbench",
+  "status": "passed_with_differences",
+  "checks": [
+    {
+      "name": "archived_pair_results",
+      "passed": true,
+      "expected": "all rows and columns match",
+      "actual": "all rows and columns match"
+    },
+    {
+      "name": "sampled_pairs",
+      "passed": true,
+      "expected": 500,
+      "actual": 500
+    },
+    {
+      "name": "pairs_with_both_outputs",
+      "passed": true,
+      "expected": 500,
+      "actual": 500
+    },
+    {
+      "name": "parseable_pairs",
+      "passed": true,
+      "expected": 495,
+      "actual": 495
+    },
+    {
+      "name": "filtered_pairs",
+      "passed": true,
+      "expected": 311,
+      "actual": 311
+    },
+    {
+      "name": "filtered_agreement_percent",
+      "passed": true,
+      "expected": 90.7,
+      "actual": 90.7
+    },
+    {
+      "name": "position_consistency_percent",
+      "passed": true,
+      "expected": 88.1,
+      "actual": 88.1
+    },
+    {
+      "name": "full_sample_agreement_percent",
+      "passed": true,
+      "expected": 63.9,
+      "actual": 63.9
+    },
+    {
+      "name": "length_coefficient",
+      "passed": true,
+      "expected": 0.375,
+      "actual": 0.375
+    },
+    {
+      "name": "controlled_authorship_pairs",
+      "passed": true,
+      "expected": 222,
+      "actual": 222
+    },
+    {
+      "name": "gpt4_human_gap_percent",
+      "passed": true,
+      "expected": 7.7,
+      "actual": 7.7
+    },
+    {
+      "name": "controlled_self_preference_percent",
+      "passed": true,
+      "expected": -0.5,
+      "actual": -0.5
+    },
+    {
+      "name": "repeated_sample_pairs",
+      "passed": true,
+      "expected": 100,
+      "actual": 100
+    },
+    {
+      "name": "rerun_excess_pp",
+      "passed": true,
+      "expected": 6.0,
+      "actual": 6.0
+    }
+  ],
+  "reference_differences": [
+    {
+      "metric": "full_sample_agreement_ci95_percent",
+      "reference": [
+        59.6,
+        68.2
+      ],
+      "recomputed": [
+        59.8,
+        68.2
+      ],
+      "reason": "The paper did not include a runnable calculation for this CI. The released estimator uses question-cluster resampling, 2,000 draws and seed 0; the point estimate reproduces."
+    },
+    {
+      "metric": "gpt4_human_gap_ci95_percent",
+      "reference": [
+        4.9,
+        10.5
+      ],
+      "recomputed": [
+        5.0,
+        10.3
+      ],
+      "reason": "The historical script iterated over Python sets, leaving cluster order dependent on the hash seed. This release sorts comparison keys before fixed-seed resampling."
+    },
+    {
+      "metric": "controlled_self_preference_ci95_percent",
+      "reference": [
+        -4.2,
+        2.9
+      ],
+      "recomputed": [
+        -4.0,
+        2.9
+      ],
+      "reason": "Comparison keys are now sorted for reproducible question ordering; Monte Carlo interval endpoints change slightly while the point estimate is unchanged."
+    }
+  ]
+}

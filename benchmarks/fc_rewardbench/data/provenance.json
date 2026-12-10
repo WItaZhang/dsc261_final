@@ -1,0 +1,23 @@
+{
+  "source_repository": "https://github.com/WItaZhang/dsc261_final",
+  "source_commit": "5016f2bf98d23868cf946f5b2fae7a72c9a51a84",
+  "original_directory": "zqq",
+  "benchmark_url": "https://huggingface.co/datasets/ibm-research/fc-reward-bench",
+  "original_fc_arrow_sha256": "1dd8c899407c5f5457af54074c75225ca17af75cbbe3b8fdc6f24359e9562b10",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1017",
+  "judge_temperature": 0,
+  "raw_database_sha256": "9fcf0b5015e737f53e34da4f8d5d859debaddd705b96dc57b4374fab777e1cca",
+  "input_sha256": {
+    "data/fc_reward_candidates.jsonl": "b61c2901be1ce79e86c0f0eea1828c69695ac1d599417b9c215fdbfd33778c2e",
+    "data/replication.jsonl": "cee655e5cfb2fb587c7cdf738c82fc8421cec54c3bf54ac4201b25195720abb8",
+    "data/replication_plan.json": "389ef6e8e4376130573faabc02117137742888d5df2e63f3ffa060373a30fe38",
+    "records/study.sqlite3.gz": "7cc05c5ee7011f836368ea5f24c1ce1ce7643f55cd67e9f24397e81c92ae9eb5"
+  },
+  "notes": [
+    "The raw ledger and frozen manifests are byte-identical to the source snapshot.",
+    "The frozen manifest contains 664 FC items and 66 external ToolPRMBench tasks. This entry point outputs FC analyses only.",
+    "Historical HTML slide/report views, duplicate multilingual narrative reports, and external-only result exports are retained in the source commit rather than this submission package.",
+    "Collection scripts remain available under zqq/study/ at the source commit; no fresh-model collection is performed here.",
+    "Reference CSV changes only rename the contributor/decision namespace to fc_rewardbench, flatten output paths, and filter external ToolPRMBench rows. Statistical values are preserved."
+  ]
+}

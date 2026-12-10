@@ -1,0 +1,31 @@
+{
+  "pairs": 620,
+  "questions": 528,
+  "calls": 5580,
+  "prompts": {
+    "direct": {
+      "accuracy": 0.7104838709677419,
+      "both_orders_accuracy": 0.6016129032258064,
+      "consistent_pairs": 485,
+      "correct_both_orders": 373,
+      "wrong_both_orders": 112,
+      "unparseable": 0
+    },
+    "reasoning_first": {
+      "accuracy": 0.8741935483870967,
+      "both_orders_accuracy": 0.8258064516129032,
+      "consistent_pairs": 558,
+      "correct_both_orders": 512,
+      "wrong_both_orders": 46,
+      "unparseable": 15
+    },
+    "concise": {
+      "accuracy": 0.7153225806451613,
+      "both_orders_accuracy": 0.5903225806451613,
+      "consistent_pairs": 465,
+      "correct_both_orders": 366,
+      "wrong_both_orders": 99,
+      "unparseable": 0
+    }
+  }
+}

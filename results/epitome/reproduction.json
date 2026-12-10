@@ -1,0 +1,102 @@
+{
+  "benchmark": "epitome",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "archived_consistency.csv",
+      "passed": true,
+      "expected": "all rows and columns match within rtol=1e-9, atol=1e-12",
+      "actual": "all rows and columns match within rtol=1e-9, atol=1e-12"
+    },
+    {
+      "name": "archived_self_consistency.csv",
+      "passed": true,
+      "expected": "all rows and columns match within rtol=1e-9, atol=1e-12",
+      "actual": "all rows and columns match within rtol=1e-9, atol=1e-12"
+    },
+    {
+      "name": "archived_robustness.csv",
+      "passed": true,
+      "expected": "all rows and columns match within rtol=1e-9, atol=1e-12",
+      "actual": "all rows and columns match within rtol=1e-9, atol=1e-12"
+    },
+    {
+      "name": "archived_sensitivity.csv",
+      "passed": true,
+      "expected": "all rows and columns match within rtol=1e-9, atol=1e-12",
+      "actual": "all rows and columns match within rtol=1e-9, atol=1e-12"
+    },
+    {
+      "name": "source_pairs",
+      "passed": true,
+      "expected": 3023,
+      "actual": 3023
+    },
+    {
+      "name": "intervention_subset",
+      "passed": true,
+      "expected": 500,
+      "actual": 500
+    },
+    {
+      "name": "baseline_kappa_ER",
+      "passed": true,
+      "expected": 0.438,
+      "actual": 0.438
+    },
+    {
+      "name": "baseline_kappa_IP",
+      "passed": true,
+      "expected": 0.325,
+      "actual": 0.325
+    },
+    {
+      "name": "baseline_kappa_EX",
+      "passed": true,
+      "expected": 0.596,
+      "actual": 0.596
+    },
+    {
+      "name": "IP_calibration_acc",
+      "passed": true,
+      "expected": 0.521,
+      "actual": 0.521
+    },
+    {
+      "name": "IP_calibration_mean_conf",
+      "passed": true,
+      "expected": 0.845,
+      "actual": 0.845
+    },
+    {
+      "name": "IP_calibration_ECE",
+      "passed": true,
+      "expected": 0.324,
+      "actual": 0.324
+    },
+    {
+      "name": "entropy_instability_AUROC_ER",
+      "passed": true,
+      "expected": 0.833,
+      "actual": 0.833
+    },
+    {
+      "name": "entropy_instability_AUROC_IP",
+      "passed": true,
+      "expected": 0.873,
+      "actual": 0.873
+    },
+    {
+      "name": "entropy_instability_AUROC_EX",
+      "passed": true,
+      "expected": 0.941,
+      "actual": 0.941
+    },
+    {
+      "name": "warmth_ER_maximum",
+      "passed": true,
+      "expected": 500,
+      "actual": 500
+    }
+  ]
+}

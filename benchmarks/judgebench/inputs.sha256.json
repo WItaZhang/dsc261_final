@@ -1,0 +1,6 @@
+{
+  "data/dataset=judgebench,response_model=claude-3-5-sonnet-20240620.jsonl": "3b70504588e400613bf5744a20a345da8701b7150be9a30c9db0e6f3d7b70a62",
+  "data/dataset=judgebench,response_model=gpt-4o-2024-05-13.jsonl": "d5106306b38dead1b2e964ecf5534a3e7b2fc4b8d3b8da327599edfcebd76042",
+  "records/deepseek-flash/config.json": "1a61c56f2e98b7ffbc8ce418ee62e89e53d673e25b500a8920a6e2555a4f1c21",
+  "records/deepseek-flash/judgments.jsonl": "1e0bfca7c36c4f971c33eb6d4d3802a75307100fb82f6418e48ecf39baf0f163"
+}

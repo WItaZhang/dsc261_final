@@ -1,0 +1,23 @@
+{
+  "dataset": "lmsys/mt_bench_human_judgments",
+  "revision": "f7d2896d2cc5d80f8b55c2bbc722613555233c25",
+  "license": "CC-BY-4.0",
+  "purpose": "Released human and GPT-4 comparison; retain only GPT-vs-non-GPT rows used by the authorship analysis and metadata columns, excluding response text.",
+  "sources": [
+    {
+      "split": "human",
+      "url": "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments/resolve/f7d2896d2cc5d80f8b55c2bbc722613555233c25/data/human-00000-of-00001-25f4910818759289.parquet",
+      "source_sha256": "4877bc46a40929f4082c3c79593700fb897b1d6c7f4c473032694a01322f5769",
+      "source_rows": 3355,
+      "retained_rows": 1949
+    },
+    {
+      "split": "gpt4_pair",
+      "url": "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments/resolve/f7d2896d2cc5d80f8b55c2bbc722613555233c25/data/gpt4_pair-00000-of-00001-c0b431264a82ddc0.parquet",
+      "source_sha256": "57068327ffb5f8fddb15fedbbfe40b26fe862da2326331e5cf64a42320a00e71",
+      "source_rows": 2400,
+      "retained_rows": 1070
+    }
+  ],
+  "reference_judgments_sha256": "55262bbc5f235c5b9396f12563c4f0c36667ac08edc011919ae365d46e9abc6c"
+}

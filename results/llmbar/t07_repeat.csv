@@ -1,0 +1,10 @@
+prompt,subset,n,repeat changes (any of 3 runs),repeat changes (run 1 vs 2),verdict changes (swap order),"acc (orig order, run 1)"
+vanilla,Natural,20,5.0,0.0,10.0,90.0
+vanilla,Adversarial (all),80,7.5,6.2,11.2,71.2
+vanilla,ALL,100,7.0,5.0,11.0,75.0
+rules,Natural,20,0.0,0.0,0.0,95.0
+rules,Adversarial (all),80,8.8,6.2,22.5,65.0
+rules,ALL,100,7.0,5.0,18.0,71.0
+reasoning_first,Natural,20,0.0,0.0,5.0,100.0
+reasoning_first,Adversarial (all),80,7.5,6.2,6.2,76.2
+reasoning_first,ALL,100,6.0,5.0,6.0,81.0
