@@ -51,3 +51,13 @@ Each benchmark writes generated files separately from submitted reference
 results. FC's SQLite database is restored only in a temporary directory and
 removed afterward. The original compressed ledger is unchanged. No judge
 requests were made during packaging or validation.
+
+## Submission archive check
+
+A `git archive` ZIP of code commit `12c77e8` was extracted into a fresh temporary
+directory, without `.git`, `.venv`, bytecode, or earlier reproduced outputs.
+Using the same pinned external Python environment, all eight runner tests and
+all 108 benchmark checks passed again with the same five disclosed interval
+differences. The integrity check also passed after the run. This verifies that
+the submission does not depend on the original checkout path or local dataset
+caches. The subsequent documentation-only commit records this verification.
