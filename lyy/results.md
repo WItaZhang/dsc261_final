@@ -151,6 +151,16 @@ Paired within item, in percentage points. A CI excluding 0 is a real prompt effe
 | reasoning_first | Adversarial (all) | 80 | 7.5 | 6.2 | 6.2 | 76.2 |
 | reasoning_first | ALL | 100 | 6.0 | 5.0 | 6.0 | 81.0 |
 
+## 7. Length preference (descriptive)
+
+Accuracy over both orders, split by whether the gold output is longer (in characters) than the other output. Post-hoc and descriptive: no CIs, subset composition not controlled.
+
+| prompt | gold longer (n judgments) | gold shorter (n judgments) | gap (pp) |
+|---|---|---|---|
+| vanilla | 90.7 (226) | 77.8 (612) | 12.9 |
+| reasoning_first | 89.8 (226) | 86.6 (612) | 3.2 |
+| rules | 89.8 (226) | 82.0 (612) | 7.8 |
+
 ## Bookkeeping
 
 - vanilla: 1257 calls, 0 unparseable, 0 truncated by max_tokens, mean tokens per call 398 in / 4 out

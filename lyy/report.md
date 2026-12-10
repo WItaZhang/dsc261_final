@@ -102,6 +102,8 @@ The 838 judgments (419 pairs × 2 orders) are split by whether the gold output i
 | rules | 89.8 | 82.0 | 7.8 |
 | reasoning_first | 89.8 | 86.6 | 3.2 |
 
+Computed by `analyze.py` (results.md, section 7).
+
 ### 4.5 Supplementary: T=0.7
 
 100 pairs per prompt, in %. "Sampling noise" compares the first and second sample in the original order; "swap" compares the first sample in each order. Both compare two independent samples, so they are on the same footing. No CIs; descriptive only.

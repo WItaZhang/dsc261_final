@@ -193,6 +193,18 @@ def t_prompt_effect(wa, wb):
     return pd.DataFrame(rows)
 
 
+def t_length(w, items):
+    """Accuracy (both orders pooled) split by whether the gold output has more characters than the other."""
+    gold_longer = w.id.map(lambda i: len(items[i][f"output_{items[i]['label']}"])
+                           > len(items[i][f"output_{3 - items[i]['label']}"]))
+    acc = lambda m: [100 * w.loc[m, f"correct_{o}0"].fillna(False).astype(bool).mean() for o in ("orig", "swap")]
+    longer, shorter = acc(gold_longer), acc(~gold_longer)
+    lo, sh = sum(longer) / 2, sum(shorter) / 2
+    return pd.DataFrame([{"gold longer (n judgments)": f"{lo:.1f} ({2 * gold_longer.sum()})",
+                          "gold shorter (n judgments)": f"{sh:.1f} ({2 * (~gold_longer).sum()})",
+                          "gap (pp)": f"{lo - sh:.1f}"}])
+
+
 def flip_examples(w, items):
     f = w[(w.split == "Adversarial/Neighbor") & (w.choice_orig0 != w.choice_swap0)]
     return pd.DataFrame([{"id": r.id, "gold": items[r.id]["label"], "slot_orig": r.slot_orig0,
@@ -270,6 +282,12 @@ def main(folder):
         add("6. Supplementary: sampling noise at T=0.7",
             "20 items per subset, 3 repeats per order, per prompt. Not directly comparable with table 4.",
             t[["prompt"] + [c for c in t.columns if c != "prompt"]], "t07_repeat.csv")
+
+    add("7. Length preference (descriptive)",
+        "Accuracy over both orders, split by whether the gold output is longer (in characters) than the other "
+        "output. Post-hoc and descriptive: no CIs, subset composition not controlled.",
+        pd.concat([t_length(wides[p], items).assign(prompt=p) for p in prompts], ignore_index=True)
+        [["prompt", "gold longer (n judgments)", "gold shorter (n judgments)", "gap (pp)"]], "length.csv")
 
     ex = flip_examples(wides["vanilla"], items)
     ex.to_csv(folder / "flip_examples_neighbor.csv", index=False)
